@@ -7,9 +7,13 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import PhonicsGame from "@/components/games/phonics-game";
 import MathGame from "@/components/games/math-game";
 import SightWordsGame from "@/components/games/sight-words-game";
+import { mediaService, EDUCATIONAL_AUDIO, EDUCATIONAL_VIDEOS } from "@/lib/media-service";
+import { pdfService, WORKSHEET_CONTENT } from "@/lib/pdf-service";
+import { useToast } from "@/hooks/use-toast";
 
 export default function Grade() {
   const { gradeLevel } = useParams();
+  const { toast } = useToast();
 
   const gradeData = {
     R: { name: "Grade R", color: "pink", ages: "Ages 5-6" },
@@ -19,6 +23,71 @@ export default function Grade() {
   };
 
   const grade = gradeData[gradeLevel as keyof typeof gradeData];
+
+  // Multimedia handler functions
+  const handlePlayAudio = async (audioType: string, title: string) => {
+    try {
+      const audioSrc = EDUCATIONAL_AUDIO[audioType as keyof typeof EDUCATIONAL_AUDIO];
+      await mediaService.playAudio(audioSrc, title);
+      toast({
+        title: "Playing Audio",
+        description: `Now playing: ${title}`,
+      });
+    } catch (error) {
+      toast({
+        title: "Audio Error",
+        description: "Could not play audio file. This is a demo - audio files would be loaded from your content management system.",
+        variant: "destructive",
+      });
+    }
+  };
+
+  const handlePlayVideo = async (videoType: string, title: string) => {
+    try {
+      const videoSrc = EDUCATIONAL_VIDEOS[videoType as keyof typeof EDUCATIONAL_VIDEOS];
+      await mediaService.playVideo(videoSrc, title);
+      toast({
+        title: "Playing Video",
+        description: `Now playing: ${title}`,
+      });
+    } catch (error) {
+      toast({
+        title: "Video Error", 
+        description: "Could not play video file. This is a demo - video files would be loaded from your content management system.",
+        variant: "destructive",
+      });
+    }
+  };
+
+  const handleDownloadWorksheet = async (subject: string, title: string) => {
+    try {
+      const gradeKey = gradeLevel as keyof typeof WORKSHEET_CONTENT;
+      const subjectKey = subject as keyof typeof WORKSHEET_CONTENT[typeof gradeKey];
+      const content = WORKSHEET_CONTENT[gradeKey]?.[subjectKey] || [
+        "Sample worksheet content",
+        "Practice problems for " + title,
+        "Complete the exercises below"
+      ];
+
+      await pdfService.generateWorksheet({
+        grade: grade.name,
+        subject: subject,
+        title: title,
+        content: content
+      });
+
+      toast({
+        title: "Download Started",
+        description: `${title} worksheet has been downloaded`,
+      });
+    } catch (error) {
+      toast({
+        title: "Download Error",
+        description: "Could not generate worksheet. This is a demo - in production, PDFs would be properly generated.",
+        variant: "destructive",
+      });
+    }
+  };
 
   if (!grade) {
     return (
@@ -106,7 +175,11 @@ export default function Grade() {
                         <h5 className="font-medium">Phonics Worksheets</h5>
                         <p className="text-sm text-muted-foreground">8 printable activities</p>
                       </div>
-                      <Button size="sm" data-testid="download-phonics-worksheets">
+                      <Button 
+                        size="sm" 
+                        data-testid="download-phonics-worksheets"
+                        onClick={() => handleDownloadWorksheet('literacy', 'Phonics Worksheets')}
+                      >
                         Download PDF
                       </Button>
                     </div>
@@ -115,7 +188,11 @@ export default function Grade() {
                         <h5 className="font-medium">Reading Comprehension</h5>
                         <p className="text-sm text-muted-foreground">5 story sheets</p>
                       </div>
-                      <Button size="sm" data-testid="download-reading-worksheets">
+                      <Button 
+                        size="sm" 
+                        data-testid="download-reading-worksheets"
+                        onClick={() => handleDownloadWorksheet('literacy', 'Reading Comprehension')}
+                      >
                         Download PDF
                       </Button>
                     </div>
@@ -127,7 +204,11 @@ export default function Grade() {
                           <p className="text-sm text-muted-foreground">3:45 duration</p>
                         </div>
                       </div>
-                      <Button size="sm" data-testid="play-alphabet-video">
+                      <Button 
+                        size="sm" 
+                        data-testid="play-alphabet-video"
+                        onClick={() => handlePlayVideo('alphabetVideo', 'Alphabet Song')}
+                      >
                         <Play className="h-4 w-4" />
                       </Button>
                     </div>
@@ -139,7 +220,11 @@ export default function Grade() {
                           <p className="text-sm text-muted-foreground">Letter sounds collection</p>
                         </div>
                       </div>
-                      <Button size="sm" data-testid="play-phonics-audio">
+                      <Button 
+                        size="sm" 
+                        data-testid="play-phonics-audio"
+                        onClick={() => handlePlayAudio('phonicsAudio', 'Phonics Audio Collection')}
+                      >
                         <Play className="h-4 w-4" />
                       </Button>
                     </div>
@@ -188,7 +273,11 @@ export default function Grade() {
                       <h5 className="font-medium">Addition Practice</h5>
                       <p className="text-sm text-muted-foreground">10 worksheets</p>
                     </div>
-                    <Button size="sm" data-testid="download-math-worksheets">
+                    <Button 
+                      size="sm" 
+                      data-testid="download-math-worksheets"
+                      onClick={() => handleDownloadWorksheet('math', 'Addition Practice')}
+                    >
                       Download PDF
                     </Button>
                   </div>
@@ -197,7 +286,11 @@ export default function Grade() {
                       <h5 className="font-medium">Counting Songs</h5>
                       <p className="text-sm text-muted-foreground">Audio collection</p>
                     </div>
-                    <Button size="sm" data-testid="play-counting-songs">
+                    <Button 
+                      size="sm" 
+                      data-testid="play-counting-songs"
+                      onClick={() => handlePlayAudio('countingSongs', 'Counting Songs')}
+                    >
                       <Play className="h-4 w-4" />
                     </Button>
                   </div>
@@ -248,7 +341,11 @@ export default function Grade() {
                       <h5 className="font-medium">Safety Guidelines</h5>
                       <p className="text-sm text-muted-foreground">Illustrated guide</p>
                     </div>
-                    <Button size="sm" data-testid="download-safety-guide">
+                    <Button 
+                      size="sm" 
+                      data-testid="download-safety-guide"
+                      onClick={() => handleDownloadWorksheet('lifeskills', 'Safety Guidelines')}
+                    >
                       Download PDF
                     </Button>
                   </div>
@@ -257,7 +354,11 @@ export default function Grade() {
                       <h5 className="font-medium">Social Stories</h5>
                       <p className="text-sm text-muted-foreground">Video collection</p>
                     </div>
-                    <Button size="sm" data-testid="play-social-videos">
+                    <Button 
+                      size="sm" 
+                      data-testid="play-social-videos"
+                      onClick={() => handlePlayVideo('socialVideos', 'Social Stories')}
+                    >
                       <Play className="h-4 w-4" />
                     </Button>
                   </div>
