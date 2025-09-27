@@ -7,39 +7,100 @@ interface MathGameProps {
 }
 
 export default function MathGame({ grade }: MathGameProps) {
-  const [currentProblem, setCurrentProblem] = useState({ num1: 0, num2: 0, answer: 0 });
+  const [currentProblem, setCurrentProblem] = useState({ num1: 0, num2: 0, answer: 0, operation: "addition" });
   const [userAnswer, setUserAnswer] = useState("");
   const [score, setScore] = useState(0);
   const [gameStarted, setGameStarted] = useState(false);
   const [problemCount, setProblemCount] = useState(0);
 
   const generateProblem = () => {
-    let num1, num2, answer;
+    let num1, num2, answer, operation;
     
     switch (grade) {
       case "R":
+        // Grade R: Simple addition with numbers 1-5
         num1 = Math.floor(Math.random() * 5) + 1;
         num2 = Math.floor(Math.random() * 5) + 1;
         answer = num1 + num2;
+        operation = "addition";
         break;
       case "1":
+        // Grade 1: Addition and subtraction with numbers 1-10
         num1 = Math.floor(Math.random() * 10) + 1;
         num2 = Math.floor(Math.random() * 10) + 1;
-        answer = num1 + num2;
+        if (Math.random() > 0.3) {
+          answer = num1 + num2;
+          operation = "addition";
+        } else {
+          // Ensure positive result for subtraction
+          if (num1 < num2) [num1, num2] = [num2, num1];
+          answer = num1 - num2;
+          operation = "subtraction";
+        }
         break;
       case "2":
-        num1 = Math.floor(Math.random() * 12) + 1;
-        num2 = Math.floor(Math.random() * 12) + 1;
-        answer = Math.random() > 0.5 ? num1 + num2 : Math.max(num1, num2) - Math.min(num1, num2);
+        // Grade 2: Addition, subtraction, simple multiplication
+        const rand = Math.random();
+        if (rand > 0.6) {
+          // Multiplication with smaller numbers
+          num1 = Math.floor(Math.random() * 8) + 2;
+          num2 = Math.floor(Math.random() * 8) + 2;
+          answer = num1 * num2;
+          operation = "multiplication";
+        } else if (rand > 0.3) {
+          // Addition with larger numbers
+          num1 = Math.floor(Math.random() * 20) + 10;
+          num2 = Math.floor(Math.random() * 20) + 10;
+          answer = num1 + num2;
+          operation = "addition";
+        } else {
+          // Subtraction with larger numbers
+          num1 = Math.floor(Math.random() * 30) + 15;
+          num2 = Math.floor(Math.random() * 15) + 5;
+          answer = num1 - num2;
+          operation = "subtraction";
+        }
+        break;
+      case "3":
+        // Grade 3: Advanced multiplication, division, larger operations
+        const grade3Rand = Math.random();
+        if (grade3Rand > 0.6) {
+          // Multiplication with larger numbers
+          num1 = Math.floor(Math.random() * 10) + 5;
+          num2 = Math.floor(Math.random() * 8) + 3;
+          answer = num1 * num2;
+          operation = "multiplication";
+        } else if (grade3Rand > 0.3) {
+          // Division (ensure even division)
+          answer = Math.floor(Math.random() * 12) + 3;
+          num2 = Math.floor(Math.random() * 8) + 2;
+          num1 = answer * num2;
+          operation = "division";
+        } else {
+          // Advanced addition/subtraction with larger numbers
+          if (Math.random() > 0.5) {
+            num1 = Math.floor(Math.random() * 50) + 25;
+            num2 = Math.floor(Math.random() * 30) + 10;
+            answer = num1 + num2;
+            operation = "addition";
+          } else {
+            num1 = Math.floor(Math.random() * 60) + 30;
+            num2 = Math.floor(Math.random() * 25) + 10;
+            answer = num1 - num2;
+            operation = "subtraction";
+          }
+        }
         break;
       default:
-        num1 = Math.floor(Math.random() * 15) + 1;
-        num2 = Math.floor(Math.random() * 15) + 1;
-        answer = Math.random() > 0.3 ? num1 + num2 : num1 * num2;
+        // Fallback to Grade 3 level
+        num1 = Math.floor(Math.random() * 10) + 5;
+        num2 = Math.floor(Math.random() * 8) + 3;
+        answer = num1 * num2;
+        operation = "multiplication";
         break;
     }
     
-    setCurrentProblem({ num1, num2, answer });
+    setCurrentProblem({ num1, num2, answer, operation });
   };
 
   const startGame = () => {
@@ -68,9 +129,13 @@ export default function MathGame({ grade }: MathGameProps) {
   };
 
   const getOperator = () => {
-    if (grade === "R" || grade === "1") return "+";
-    if (grade === "2") return currentProblem.answer === currentProblem.num1 + currentProblem.num2 ? "+" : "-";
-    return currentProblem.answer === currentProblem.num1 + currentProblem.num2 ? "+" : "×";
+    switch (currentProblem.operation) {
+      case "addition": return "+";
+      case "subtraction": return "-";
+      case "multiplication": return "×";
+      case "division": return "÷";
+      default: return "+";
+    }
   };
 
   if (!gameStarted) {
