@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useQuery, useMutation } from "@tanstack/react-query";
-import { Mail, Phone, MapPin, TrendingUp, MessageCircle, Download, Bell } from "lucide-react";
+import { Mail, Phone, MapPin, TrendingUp, MessageCircle, Download, Bell, ArrowLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -10,11 +10,13 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
 import { apiRequest } from "@/lib/queryClient";
+import { pdfService, WORKSHEET_CONTENT } from "@/lib/pdf-service";
 
 export default function ParentPortal() {
   const [loginData, setLoginData] = useState({ email: "", password: "" });
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [messageData, setMessageData] = useState({ subject: "", message: "" });
+  const [activeView, setActiveView] = useState<'default' | 'assignments' | 'reports'>('default');
   const { toast } = useToast();
 
   // Mock data for demonstration
@@ -46,6 +48,63 @@ export default function ParentPortal() {
     literacy: 85,
     numeracy: 78,
     lifeskills: 92
+  };
+
+  // Mock data for assignments and reports
+  const assignments = [
+    { id: 1, subject: 'Literacy', title: 'Reading Comprehension Worksheet', dueDate: '2024-09-30', status: 'pending' },
+    { id: 2, subject: 'Numeracy', title: 'Addition Practice Sheet', dueDate: '2024-10-02', status: 'completed' },
+    { id: 3, subject: 'Life Skills', title: 'Safety Rules Essay', dueDate: '2024-10-05', status: 'pending' }
+  ];
+
+  const reports = [
+    { id: 1, title: 'Q3 Progress Report', subject: 'All Subjects', date: '2024-09-20', score: 85 },
+    { id: 2, title: 'Literacy Assessment', subject: 'Literacy', date: '2024-09-15', score: 88 },
+    { id: 3, title: 'Math Skills Evaluation', subject: 'Numeracy', date: '2024-09-10', score: 78 }
+  ];
+
+  // Click handlers for parent portal actions
+  const handleViewAssignments = () => {
+    setActiveView('assignments');
+    toast({
+      title: 'Assignments Loaded',
+      description: 'Viewing current homework assignments',
+    });
+  };
+
+  const handleDownloadMaterials = async () => {
+    try {
+      await pdfService.generateWorksheet({
+        grade: 'Grade 1',
+        subject: 'literacy',
+        title: 'Parent Study Materials',
+        content: [
+          'Reading exercises for home practice',
+          'Phonics activities to reinforce learning',
+          'Writing practice worksheets',
+          'Math problem solving activities',
+          'Life skills discussion topics'
+        ]
+      });
+      toast({
+        title: 'Download Started',
+        description: 'Study materials have been downloaded',
+      });
+    } catch (error) {
+      toast({
+        title: 'Download Error',
+        description: 'Could not download materials. Please try again.',
+        variant: 'destructive',
+      });
+    }
+  };
+
+  const handleViewReports = () => {
+    setActiveView('reports');
+    toast({
+      title: 'Reports Loaded',
+      description: 'Viewing assessment and progress reports',
+    });
   };
 
   const loginMutation = useMutation({
@@ -442,7 +501,73 @@ export default function ParentPortal() {
 
           {/* Resources Tab */}
           <TabsContent value="resources" className="space-y-6">
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {activeView === 'assignments' && (
+              <div className="space-y-4">
+                <div className="flex items-center justify-between">
+                  <h2 className="text-2xl font-bold">Homework Assignments</h2>
+                  <Button variant="outline" onClick={() => setActiveView('default')}>
+                    <ArrowLeft className="mr-2 h-4 w-4" />
+                    Back to Resources
+                  </Button>
+                </div>
+                <div className="space-y-4" data-testid="assignments-list">
+                  {assignments.map((assignment) => (
+                    <Card key={assignment.id} data-testid={`assignment-item-${assignment.id}`}>
+                      <CardContent className="p-4">
+                        <div className="flex justify-between items-start">
+                          <div>
+                            <h3 className="font-semibold">{assignment.title}</h3>
+                            <p className="text-sm text-muted-foreground">{assignment.subject}</p>
+                            <p className="text-sm">Due: {assignment.dueDate}</p>
+                          </div>
+                          <span className={`px-2 py-1 rounded text-xs ${
+                            assignment.status === 'completed' ? 'bg-green-100 text-green-800' : 'bg-yellow-100 text-yellow-800'
+                          }`}>
+                            {assignment.status}
+                          </span>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  ))}
+                </div>
+              </div>
+            )}
+            
+            {activeView === 'reports' && (
+              <div className="space-y-4">
+                <div className="flex items-center justify-between">
+                  <h2 className="text-2xl font-bold">Assessment Reports</h2>
+                  <Button variant="outline" onClick={() => setActiveView('default')}>
+                    <ArrowLeft className="mr-2 h-4 w-4" />
+                    Back to Resources
+                  </Button>
+                </div>
+                <div className="space-y-4" data-testid="reports-list">
+                  {reports.map((report) => (
+                    <Card key={report.id} data-testid={`report-item-${report.id}`}>
+                      <CardContent className="p-4">
+                        <div className="flex justify-between items-start">
+                          <div>
+                            <h3 className="font-semibold">{report.title}</h3>
+                            <p className="text-sm text-muted-foreground">{report.subject}</p>
+                            <p className="text-sm">Date: {report.date}</p>
+                          </div>
+                          <div className="text-right">
+                            <div className="text-lg font-bold">{report.score}%</div>
+                            <div className={`text-xs ${report.score >= 80 ? 'text-green-600' : 'text-yellow-600'}`}>
+                              {report.score >= 80 ? 'Excellent' : 'Good'}
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  ))}
+                </div>
+              </div>
+            )}
+            
+            {activeView === 'default' && (
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               <Card>
                 <CardContent className="p-6 text-center">
                   <div className="text-4xl mb-4">📋</div>
@@ -450,7 +575,11 @@ export default function ParentPortal() {
                   <p className="text-muted-foreground text-sm mb-4">
                     View current and upcoming homework assignments
                   </p>
-                  <Button className="w-full" data-testid="view-assignments">
+                  <Button 
+                    className="w-full" 
+                    data-testid="view-assignments"
+                    onClick={handleViewAssignments}
+                  >
                     View Assignments
                   </Button>
                 </CardContent>
@@ -463,7 +592,11 @@ export default function ParentPortal() {
                   <p className="text-muted-foreground text-sm mb-4">
                     Download worksheets and practice materials
                   </p>
-                  <Button className="w-full" data-testid="download-materials">
+                  <Button 
+                    className="w-full" 
+                    data-testid="download-materials"
+                    onClick={handleDownloadMaterials}
+                  >
                     Download Materials
                   </Button>
                 </CardContent>
@@ -476,12 +609,17 @@ export default function ParentPortal() {
                   <p className="text-muted-foreground text-sm mb-4">
                     View detailed assessment and progress reports
                   </p>
-                  <Button className="w-full" data-testid="view-reports">
+                  <Button 
+                    className="w-full" 
+                    data-testid="view-reports"
+                    onClick={handleViewReports}
+                  >
                     View Reports
                   </Button>
                 </CardContent>
               </Card>
             </div>
+            )}
           </TabsContent>
         </Tabs>
       </div>
