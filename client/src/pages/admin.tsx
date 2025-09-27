@@ -367,7 +367,7 @@ export default function Admin() {
                               <SelectValue placeholder="All grades" />
                             </SelectTrigger>
                             <SelectContent>
-                              <SelectItem value="">All Grades</SelectItem>
+                              <SelectItem value="all">All Grades</SelectItem>
                               <SelectItem value="R">Grade R</SelectItem>
                               <SelectItem value="1">Grade 1</SelectItem>
                               <SelectItem value="2">Grade 2</SelectItem>
@@ -564,6 +564,59 @@ export default function Admin() {
                     Create Announcement
                   </Button>
                 </DialogTrigger>
+                <DialogContent>
+                  <DialogHeader>
+                    <DialogTitle>Create Announcement</DialogTitle>
+                  </DialogHeader>
+                  <form onSubmit={handleAnnouncementSubmit} className="space-y-4" data-testid="announcement-form">
+                    <div>
+                      <Label htmlFor="ann-title">Title</Label>
+                      <Input
+                        id="ann-title"
+                        value={announcementForm.title || ""}
+                        onChange={(e) => setAnnouncementForm({...announcementForm, title: e.target.value})}
+                        placeholder="Enter announcement title"
+                        required
+                        data-testid="announcement-title"
+                      />
+                    </div>
+                    <div>
+                      <Label>Target Grade (Optional)</Label>
+                      <Select onValueChange={(value) => setAnnouncementForm({...announcementForm, targetGrade: value})}>
+                        <SelectTrigger data-testid="announcement-grade-select">
+                          <SelectValue placeholder="All grades" />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="all">All Grades</SelectItem>
+                          <SelectItem value="R">Grade R</SelectItem>
+                          <SelectItem value="1">Grade 1</SelectItem>
+                          <SelectItem value="2">Grade 2</SelectItem>
+                          <SelectItem value="3">Grade 3</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </div>
+                    <div>
+                      <Label htmlFor="ann-message">Message</Label>
+                      <Textarea
+                        id="ann-message"
+                        value={announcementForm.message || ""}
+                        onChange={(e) => setAnnouncementForm({...announcementForm, message: e.target.value})}
+                        placeholder="Enter announcement message"
+                        rows={4}
+                        required
+                        data-testid="announcement-message"
+                      />
+                    </div>
+                    <div className="flex justify-end space-x-2">
+                      <Button type="button" variant="outline" onClick={() => setIsAnnouncementDialogOpen(false)}>
+                        Cancel
+                      </Button>
+                      <Button type="submit" disabled={createAnnouncementMutation.isPending} data-testid="submit-announcement">
+                        {createAnnouncementMutation.isPending ? "Publishing..." : "Publish Announcement"}
+                      </Button>
+                    </div>
+                  </form>
+                </DialogContent>
               </Dialog>
             </div>
 
