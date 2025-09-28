@@ -6,6 +6,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { LanguageProvider } from "@/contexts/language-context";
 import Home from "@/pages/home";
 import Grade from "@/pages/grade";
+import Mathematics from "@/pages/mathematics";
 import About from "@/pages/about";
 import Resources from "@/pages/resources";
 import ParentPortal from "@/pages/parent-portal";
@@ -22,6 +23,7 @@ function Router() {
         <Switch>
           <Route path="/" component={Home} />
           <Route path="/grade/:gradeLevel" component={Grade} />
+          <Route path="/mathematics" component={Mathematics} />
           <Route path="/about" component={About} />
           <Route path="/resources" component={Resources} />
           <Route path="/parent-portal" component={ParentPortal} />
