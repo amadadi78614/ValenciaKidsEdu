@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { useLanguage } from "@/contexts/language-context";
 import { 
   Calculator, 
@@ -19,7 +20,10 @@ import {
   CheckCircle,
   Star,
   Trophy,
-  Brain
+  Brain,
+  X,
+  ArrowRight,
+  Lightbulb
 } from "lucide-react";
 
 interface MathTopic {
@@ -47,6 +51,8 @@ export default function Mathematics() {
   const { t, language } = useLanguage();
   const [selectedGrade, setSelectedGrade] = useState("grade-r");
   const [selectedTopic, setSelectedTopic] = useState<string | null>(null);
+  const [isLearningModalOpen, setIsLearningModalOpen] = useState(false);
+  const [currentLearningTopic, setCurrentLearningTopic] = useState<MathTopic | null>(null);
 
   const mathContent: Record<string, GradeMathContent> = {
     "grade-r": {
@@ -365,6 +371,11 @@ export default function Mathematics() {
     return labels[language][difficulty - 1] || labels[language][0];
   };
 
+  const handleStartLearning = (topic: MathTopic) => {
+    setCurrentLearningTopic(topic);
+    setIsLearningModalOpen(true);
+  };
+
   return (
     <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 py-8">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -508,6 +519,7 @@ export default function Mathematics() {
                           className="w-full mt-3" 
                           size="sm"
                           variant={topic.completed ? "outline" : "default"}
+                          onClick={() => handleStartLearning(topic)}
                           data-testid={`start-topic-${topic.id}`}
                         >
                           {topic.completed 
@@ -561,6 +573,134 @@ export default function Mathematics() {
             </TabsContent>
           ))}
         </Tabs>
+
+        {/* Learning Activity Modal */}
+        <Dialog open={isLearningModalOpen} onOpenChange={setIsLearningModalOpen}>
+          <DialogContent className="max-w-4xl max-h-[80vh] overflow-y-auto" data-testid="learning-modal">
+            {currentLearningTopic && (
+              <>
+                <DialogHeader>
+                  <DialogTitle className="flex items-center text-2xl">
+                    <currentLearningTopic.icon className={`mr-3 h-6 w-6 ${currentLearningTopic.color}`} />
+                    {getTopicTitle(currentLearningTopic)}
+                  </DialogTitle>
+                  <DialogDescription className="text-lg">
+                    {getTopicDescription(currentLearningTopic)}
+                  </DialogDescription>
+                </DialogHeader>
+
+                <div className="space-y-6 mt-6">
+                  {/* Learning Activity Interface */}
+                  <Card className="border-2 border-primary/20" data-testid="activity">
+                    <CardHeader className="bg-gradient-to-r from-primary/10 to-secondary/10">
+                      <CardTitle className="flex items-center">
+                        <Lightbulb className="mr-2 h-5 w-5 text-primary" />
+                        {language === "af" ? "Interaktiewe Aktiwiteit" : "Interactive Activity"}
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="p-6">
+                      <div className="text-center py-8">
+                        <div className="text-6xl mb-4">
+                          {currentLearningTopic.id.includes('counting') ? '🔢' :
+                           currentLearningTopic.id.includes('addition') ? '➕' :
+                           currentLearningTopic.id.includes('subtraction') ? '➖' :
+                           currentLearningTopic.id.includes('multiplication') ? '✖️' :
+                           currentLearningTopic.id.includes('division') ? '➗' :
+                           currentLearningTopic.id.includes('shapes') ? '🔺' :
+                           currentLearningTopic.id.includes('time') ? '⏰' :
+                           currentLearningTopic.id.includes('money') ? '💰' :
+                           currentLearningTopic.id.includes('data') ? '📊' : '🧮'
+                          }
+                        </div>
+                        <h3 className="text-xl font-bold mb-4">
+                          {language === "af" 
+                            ? `${getTopicTitle(currentLearningTopic)} - Leer Aktiwiteit`
+                            : `${getTopicTitle(currentLearningTopic)} - Learning Activity`
+                          }
+                        </h3>
+                        <p className="text-muted-foreground mb-6">
+                          {language === "af"
+                            ? "Hierdie is 'n interaktiewe leer ervaring wat binnekort beskikbaar sal wees!"
+                            : "This is an interactive learning experience coming soon!"
+                          }
+                        </p>
+                        
+                        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+                          <div className="p-4 bg-blue-50 rounded-lg">
+                            <Trophy className="h-8 w-8 text-blue-600 mx-auto mb-2" />
+                            <div className="text-lg font-bold text-blue-800">
+                              {currentLearningTopic.activities}
+                            </div>
+                            <div className="text-sm text-blue-600">
+                              {language === "af" ? "Aktiwiteite" : "Activities"}
+                            </div>
+                          </div>
+                          <div className="p-4 bg-green-50 rounded-lg">
+                            <Target className="h-8 w-8 text-green-600 mx-auto mb-2" />
+                            <div className="text-lg font-bold text-green-800">
+                              {getDifficultyLabel(currentLearningTopic.difficulty)}
+                            </div>
+                            <div className="text-sm text-green-600">
+                              {language === "af" ? "Vlak" : "Level"}
+                            </div>
+                          </div>
+                          <div className="p-4 bg-purple-50 rounded-lg">
+                            <Brain className="h-8 w-8 text-purple-600 mx-auto mb-2" />
+                            <div className="text-lg font-bold text-purple-800">
+                              {currentLearningTopic.completed ? "100%" : "0%"}
+                            </div>
+                            <div className="text-sm text-purple-600">
+                              {language === "af" ? "Vordering" : "Progress"}
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="space-y-4">
+                          <h4 className="font-semibold text-lg">
+                            {language === "af" ? "Kom Binnekort:" : "Coming Soon:"}
+                          </h4>
+                          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                            <Badge variant="outline" className="p-3 text-sm">
+                              🎮 {language === "af" ? "Interaktiewe Speletjies" : "Interactive Games"}
+                            </Badge>
+                            <Badge variant="outline" className="p-3 text-sm">
+                              📝 {language === "af" ? "Oefening Werkblaaie" : "Practice Worksheets"}
+                            </Badge>
+                            <Badge variant="outline" className="p-3 text-sm">
+                              🎥 {language === "af" ? "Video Lesse" : "Video Lessons"}
+                            </Badge>
+                            <Badge variant="outline" className="p-3 text-sm">
+                              📊 {language === "af" ? "Vordering Dop" : "Progress Tracking"}
+                            </Badge>
+                          </div>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+
+                  {/* Action Buttons */}
+                  <div className="flex justify-between items-center">
+                    <Button 
+                      variant="outline" 
+                      onClick={() => setIsLearningModalOpen(false)}
+                      data-testid="close-activity"
+                    >
+                      <X className="mr-2 h-4 w-4" />
+                      {language === "af" ? "Sluit" : "Close"}
+                    </Button>
+                    <Button 
+                      className="bg-primary text-primary-foreground"
+                      data-testid="continue-learning"
+                    >
+                      {language === "af" ? "Gaan Voort" : "Continue Learning"}
+                      <ArrowRight className="ml-2 h-4 w-4" />
+                    </Button>
+                  </div>
+                </div>
+              </>
+            )}
+          </DialogContent>
+        </Dialog>
       </div>
     </div>
   );
