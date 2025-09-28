@@ -4,16 +4,19 @@ import { GraduationCap, Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import NotificationSystem from "@/components/advanced/notification-system";
+import LanguageSwitcher from "@/components/ui/language-switcher";
+import { useLanguage } from "@/contexts/language-context";
 
 export default function Header() {
   const [location] = useLocation();
   const [isOpen, setIsOpen] = useState(false);
+  const { t } = useLanguage();
 
   const navigation = [
-    { name: "Home", href: "/" },
-    { name: "Grades", href: "#grades" },
-    { name: "About", href: "/about" },
-    { name: "Resources", href: "/resources" },
+    { name: t("nav.home"), href: "/" },
+    { name: t("nav.grades"), href: "#grades" },
+    { name: t("nav.about"), href: "/about" },
+    { name: t("nav.contact"), href: "/contact" },
   ];
 
   return (
@@ -46,12 +49,13 @@ export default function Header() {
               </Link>
             ))}
             <NotificationSystem />
+            <LanguageSwitcher />
             <Link href="/parent-portal">
               <Button 
                 className="bg-secondary text-secondary-foreground hover:bg-secondary/90"
                 data-testid="nav-parent-portal"
               >
-                Parent Portal
+                {t("nav.parent-portal")}
               </Button>
             </Link>
           </nav>
@@ -76,13 +80,14 @@ export default function Header() {
                     </span>
                   </Link>
                 ))}
+                <LanguageSwitcher />
                 <Link href="/parent-portal">
                   <Button 
                     className="w-full bg-secondary text-secondary-foreground hover:bg-secondary/90"
                     onClick={() => setIsOpen(false)}
                     data-testid="mobile-nav-parent-portal"
                   >
-                    Parent Portal
+                    {t("nav.parent-portal")}
                   </Button>
                 </Link>
               </div>
