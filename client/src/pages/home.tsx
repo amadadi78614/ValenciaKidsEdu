@@ -173,32 +173,31 @@ export default function Home() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
             {grades.map((grade) => (
-              <div
-                key={grade.id}
-                className={`grade-card bg-gradient-to-br ${grade.color} p-8 rounded-3xl shadow-lg cursor-pointer border-4 border-transparent ${grade.borderColor} transition-all`}
-                data-testid={`grade-card-${grade.id}`}
-              >
-                <div className="text-center">
-                  <div className={`w-20 h-20 ${grade.bgColor} rounded-full mx-auto mb-4 flex items-center justify-center text-3xl`}>
-                    {grade.emoji}
-                  </div>
-                  <h4 className={`text-2xl font-bold ${grade.textColor} mb-2`}>{grade.name}</h4>
-                  <p className={`${grade.mutedColor} mb-4`}>{grade.ages}</p>
-                  <div className={`text-sm ${grade.mutedColor} space-y-1 mb-4`}>
-                    {grade.features.map((feature, index) => (
-                      <div key={index}>• {feature}</div>
-                    ))}
-                  </div>
-                  <Link href={`/grade/${grade.id}`}>
+              <Link key={grade.id} href={`/grade/${grade.id}`}>
+                <div
+                  className={`grade-card bg-gradient-to-br ${grade.color} p-8 rounded-3xl shadow-lg cursor-pointer border-4 border-transparent ${grade.borderColor} transition-all hover:scale-105 hover:shadow-xl`}
+                  data-testid={`grade-card-${grade.id}`}
+                >
+                  <div className="text-center">
+                    <div className={`w-20 h-20 ${grade.bgColor} rounded-full mx-auto mb-4 flex items-center justify-center text-3xl`}>
+                      {grade.emoji}
+                    </div>
+                    <h4 className={`text-2xl font-bold ${grade.textColor} mb-2`}>{grade.name}</h4>
+                    <p className={`${grade.mutedColor} mb-4`}>{grade.ages}</p>
+                    <div className={`text-sm ${grade.mutedColor} space-y-1 mb-4`}>
+                      {grade.features.map((feature, index) => (
+                        <div key={index}>• {feature}</div>
+                      ))}
+                    </div>
                     <Button 
-                      className={`${grade.buttonColor} text-white transition-colors`}
+                      className={`${grade.buttonColor} text-white transition-colors pointer-events-none`}
                       data-testid={`explore-grade-${grade.id}`}
                     >
                       Explore
                     </Button>
-                  </Link>
+                  </div>
                 </div>
-              </div>
+              </Link>
             ))}
           </div>
         </div>
