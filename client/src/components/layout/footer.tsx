@@ -13,7 +13,7 @@ export default function Footer() {
                 <GraduationCap className="text-primary-foreground" />
               </div>
               <div>
-                <h4 className="text-xl font-bold">Valencia Primary School</h4>
+                <h4 className="text-xl font-bold">VIP School</h4>
                 <p className="text-background/70">Learning Hub</p>
               </div>
             </div>
@@ -101,7 +101,7 @@ export default function Footer() {
 
         <div className="border-t border-background/20 mt-8 pt-8 text-center">
           <p className="text-background/60 text-sm">
-            © 2024 Valencia Primary School. All rights reserved. | 
+            © 2024 VIP School. All rights reserved. | 
             <a href="#" className="hover:text-background transition-colors ml-1 mr-1">Privacy Policy</a> | 
             <a href="#" className="hover:text-background transition-colors ml-1">Terms of Use</a>
           </p>

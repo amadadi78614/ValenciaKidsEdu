@@ -54,7 +54,7 @@ class PDFService {
     doc.setFontSize(10);
     doc.text('---', 20, yPosition + 10);
     doc.text('Great job! Remember to practice every day.', 20, yPosition + 25);
-    doc.text('Valencia Primary School Educational Team', 20, yPosition + 35);
+    doc.text('VIP School Educational Team', 20, yPosition + 35);
     
     // Return PDF as blob
     return doc.output('blob');

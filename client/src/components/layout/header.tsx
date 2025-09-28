@@ -25,7 +25,7 @@ export default function Header() {
                 <GraduationCap className="text-primary-foreground text-xl" />
               </div>
               <div>
-                <h1 className="text-2xl font-bold text-foreground">Valencia Primary</h1>
+                <h1 className="text-2xl font-bold text-foreground">VIP School</h1>
                 <p className="text-sm text-muted-foreground">Learning Hub</p>
               </div>
             </div>
