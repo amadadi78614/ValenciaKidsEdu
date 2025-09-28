@@ -85,15 +85,15 @@ export default function Footer() {
             <div className="space-y-2 text-background/80 text-sm">
               <p className="flex items-center">
                 <Phone className="mr-2 h-4 w-4" />
-                (011) 123-4567
+                (013) 752-1234
               </p>
               <p className="flex items-center">
                 <Mail className="mr-2 h-4 w-4" />
-                info@valencia-primary.edu
+                info@vipschool.co.za
               </p>
               <p className="flex items-center">
                 <MapPin className="mr-2 h-4 w-4" />
-                123 Education Street<br />Valencia, SA
+                43 Nemezia Avenue<br />Valencia, Nelspruit, 1200<br />South Africa
               </p>
             </div>
           </div>

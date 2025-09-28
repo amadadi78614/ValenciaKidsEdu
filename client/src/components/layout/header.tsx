@@ -3,6 +3,7 @@ import { Link, useLocation } from "wouter";
 import { GraduationCap, Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
+import NotificationSystem from "@/components/advanced/notification-system";
 
 export default function Header() {
   const [location] = useLocation();
@@ -11,6 +12,7 @@ export default function Header() {
   const navigation = [
     { name: "Home", href: "/" },
     { name: "Grades", href: "#grades" },
+    { name: "About", href: "/about" },
     { name: "Resources", href: "/resources" },
   ];
 
@@ -43,6 +45,7 @@ export default function Header() {
                 </span>
               </Link>
             ))}
+            <NotificationSystem />
             <Link href="/parent-portal">
               <Button 
                 className="bg-secondary text-secondary-foreground hover:bg-secondary/90"
