@@ -2,13 +2,16 @@ import { Link } from "wouter";
 import { Play, Users, Star, BookOpen, Calculator, Heart } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import FloatingElements from "@/components/ui/floating-elements";
+import { useLanguage } from "@/contexts/language-context";
 
 export default function Home() {
+  const { t } = useLanguage();
+  
   const grades = [
     {
       id: "R",
-      name: "Grade R",
-      ages: "Ages 5-6",
+      name: t("grade.r"),
+      ages: t("grade.age") + " 5-6",
       emoji: "🌟",
       color: "from-pink-100 to-purple-100",
       borderColor: "hover:border-pink-300",
@@ -20,8 +23,8 @@ export default function Home() {
     },
     {
       id: "1",
-      name: "Grade 1",
-      ages: "Ages 6-7",
+      name: t("grade.1"),
+      ages: t("grade.age") + " 6-7",
       emoji: "📚",
       color: "from-blue-100 to-cyan-100",
       borderColor: "hover:border-blue-300",
@@ -33,8 +36,8 @@ export default function Home() {
     },
     {
       id: "2",
-      name: "Grade 2",
-      ages: "Ages 7-8",
+      name: t("grade.2"),
+      ages: t("grade.age") + " 7-8",
       emoji: "🎯",
       color: "from-green-100 to-emerald-100",
       borderColor: "hover:border-green-300",
@@ -46,8 +49,8 @@ export default function Home() {
     },
     {
       id: "3",
-      name: "Grade 3",
-      ages: "Ages 8-9",
+      name: t("grade.3"),
+      ages: t("grade.age") + " 8-9",
       emoji: "🏆",
       color: "from-orange-100 to-yellow-100",
       borderColor: "hover:border-orange-300",
@@ -61,8 +64,8 @@ export default function Home() {
 
   const subjects = [
     {
-      name: "Literacy",
-      description: "Reading, Writing & Phonics",
+      name: t("home.subjects.literacy.name"),
+      description: t("home.subjects.literacy.description"),
       icon: BookOpen,
       bgColor: "bg-primary/10",
       iconColor: "text-primary",
@@ -76,8 +79,8 @@ export default function Home() {
       ],
     },
     {
-      name: "Numeracy",
-      description: "Math & Problem Solving",
+      name: t("home.subjects.numeracy.name"),
+      description: t("home.subjects.numeracy.description"),
       icon: Calculator,
       bgColor: "bg-accent/10",
       iconColor: "text-accent",
@@ -91,8 +94,8 @@ export default function Home() {
       ],
     },
     {
-      name: "Life Skills",
-      description: "Social & Health Education",
+      name: t("home.subjects.lifeskills.name"),
+      description: t("home.subjects.lifeskills.description"),
       icon: Heart,
       bgColor: "bg-secondary/20",
       iconColor: "text-orange-600",
@@ -116,12 +119,11 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
           <div className="text-center">
             <h2 className="text-4xl md:text-6xl font-bold text-foreground mb-6">
-              Welcome to Our
-              <span className="text-primary block md:inline"> Learning Adventure!</span>
+              {t("home.hero.title")}
+              <span className="text-primary block md:inline"> {t("home.hero.titleHighlight")}</span>
             </h2>
             <p className="text-xl text-muted-foreground mb-8 max-w-3xl mx-auto">
-              Join us on an exciting educational journey designed specifically for Grade R through Grade 3 students. 
-              Explore interactive games, engaging activities, and fun learning experiences!
+              {t("home.hero.description")}
             </p>
 
             <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
@@ -131,7 +133,7 @@ export default function Home() {
                 data-testid="cta-start-learning"
               >
                 <Play className="mr-2 h-5 w-5" />
-                Start Learning Now
+                {t("home.cta.startLearning")}
               </Button>
               <Link href="/parent-portal">
                 <Button 
@@ -141,7 +143,7 @@ export default function Home() {
                   data-testid="cta-parent-portal"
                 >
                   <Users className="mr-2 h-5 w-5" />
-                  Parent Portal
+                  {t("home.cta.parentPortal")}
                 </Button>
               </Link>
             </div>
@@ -153,7 +155,7 @@ export default function Home() {
               <div className="h-64 bg-gradient-to-r from-primary/20 to-accent/20 rounded-2xl flex items-center justify-center">
                 <div className="text-center">
                   <div className="text-6xl mb-4">🎓</div>
-                  <p className="text-muted-foreground text-lg font-medium">Interactive Learning Illustration</p>
+                  <p className="text-muted-foreground text-lg font-medium">{t("home.illustration.text")}</p>
                 </div>
               </div>
             </div>
@@ -165,9 +167,9 @@ export default function Home() {
       <section id="grades" className="py-16 bg-card">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <h3 className="text-3xl md:text-4xl font-bold text-foreground mb-4">Choose Your Grade Level</h3>
+            <h3 className="text-3xl md:text-4xl font-bold text-foreground mb-4">{t("home.grades.title")}</h3>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              Select your grade to access age-appropriate learning activities, games, and educational content
+              {t("home.grades.description")}
             </p>
           </div>
 
@@ -193,7 +195,7 @@ export default function Home() {
                       className={`${grade.buttonColor} text-white transition-colors pointer-events-none`}
                       data-testid={`explore-grade-${grade.id}`}
                     >
-                      Explore
+                      {t("grade.explore")}
                     </Button>
                   </div>
                 </div>
@@ -207,9 +209,9 @@ export default function Home() {
       <section className="py-16 bg-gradient-to-b from-background to-muted/30">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <h3 className="text-3xl md:text-4xl font-bold text-foreground mb-4">Learning Subjects</h3>
+            <h3 className="text-3xl md:text-4xl font-bold text-foreground mb-4">{t("home.subjects.title")}</h3>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              Explore our comprehensive curriculum designed to make learning fun and engaging
+              {t("home.subjects.description")}
             </p>
           </div>
 
@@ -241,9 +243,9 @@ export default function Home() {
                   className={`w-full ${subject.buttonColor} ${subject.buttonText} font-semibold transition-colors`}
                   data-testid={`start-${subject.name.toLowerCase()}`}
                 >
-                  {subject.name === "Literacy" ? "Start Reading Adventure" : 
-                   subject.name === "Numeracy" ? "Explore Math World" : 
-                   "Discover Life Skills"}
+                  {subject.name === t("home.subjects.literacy.name") ? t("home.subjects.literacy.cta") : 
+                   subject.name === t("home.subjects.numeracy.name") ? t("home.subjects.numeracy.cta") : 
+                   t("home.subjects.lifeskills.cta")}
                 </Button>
               </div>
             ))}
