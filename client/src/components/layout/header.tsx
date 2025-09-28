@@ -35,12 +35,12 @@ export default function Header() {
           <nav className="hidden md:flex items-center space-x-6">
             {navigation.map((item) => (
               <Link key={item.name} href={item.href}>
-                <a 
-                  className="text-foreground hover:text-primary transition-colors font-medium"
+                <span 
+                  className="text-foreground hover:text-primary transition-colors font-medium cursor-pointer"
                   data-testid={`nav-${item.name.toLowerCase()}`}
                 >
                   {item.name}
-                </a>
+                </span>
               </Link>
             ))}
             <Link href="/parent-portal">
@@ -64,13 +64,13 @@ export default function Header() {
               <div className="flex flex-col space-y-4 mt-8">
                 {navigation.map((item) => (
                   <Link key={item.name} href={item.href}>
-                    <a 
-                      className="text-foreground hover:text-primary transition-colors font-medium text-lg"
+                    <span 
+                      className="text-foreground hover:text-primary transition-colors font-medium text-lg cursor-pointer"
                       onClick={() => setIsOpen(false)}
                       data-testid={`mobile-nav-${item.name.toLowerCase()}`}
                     >
                       {item.name}
-                    </a>
+                    </span>
                   </Link>
                 ))}
                 <Link href="/parent-portal">

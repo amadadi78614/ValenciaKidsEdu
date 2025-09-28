@@ -52,29 +52,29 @@ export default function Footer() {
             <ul className="space-y-2 text-background/80">
               <li>
                 <Link href="/#grades">
-                  <a className="hover:text-background transition-colors" data-testid="footer-grades">
+                  <span className="hover:text-background transition-colors cursor-pointer" data-testid="footer-grades">
                     Grade Levels
-                  </a>
+                  </span>
                 </Link>
               </li>
               <li>
                 <Link href="/resources">
-                  <a className="hover:text-background transition-colors" data-testid="footer-resources">
+                  <span className="hover:text-background transition-colors cursor-pointer" data-testid="footer-resources">
                     Resources
-                  </a>
+                  </span>
                 </Link>
               </li>
               <li>
                 <Link href="/parent-portal">
-                  <a className="hover:text-background transition-colors" data-testid="footer-parent-portal">
+                  <span className="hover:text-background transition-colors cursor-pointer" data-testid="footer-parent-portal">
                     Parent Portal
-                  </a>
+                  </span>
                 </Link>
               </li>
               <li>
-                <a href="#" className="hover:text-background transition-colors" data-testid="footer-contact">
+                <button type="button" className="hover:text-background transition-colors text-left" data-testid="footer-contact">
                   Contact Us
-                </a>
+                </button>
               </li>
             </ul>
           </div>
